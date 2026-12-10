@@ -1,0 +1,46 @@
+# Example .agent/brief.toml — commit to your repository before running an agent.
+# Unknown keys are rejected loudly so a misspelled fence never fails open.
+
+version = 1
+
+[purpose]
+kind = "commercial"
+statement = "Core billing and task-execution service; preserve authentication, public HTTP contracts, and test coverage."
+
+[standing]
+protected = ["src/auth/", "infra/", ".github/"]
+read_only = ["docs/contracts/"]
+ask_first_paths = ["migrations/"]
+prohibit = ["outside_allowed_paths", "weaken_checks"]
+ask_first = ["new_dependency", "size_cap", "contract_change"]
+max_open_prs = 2
+models = "any"
+questions_per_week = 3
+
+[direction]
+directed_share = 0.5
+
+[landing]
+delivery = "draft_pull_request"
+merged_by = "owner"
+silence_days = 14
+escalate_after_denials = 3
+
+[[objective]]
+id = "cache-invalidation-repair"
+type = "correctness"
+statement = "Migrate administrative import invalidation callers onto the shared cache adapter without changing auth or schema contracts."
+priority = 1
+allowed_paths = ["src/cache/", "src/importers/", "tests/"]
+suggested_files = ["src/importers/batch.py", "tests/test_cache_invalidation.py"]
+max_reach = "component"
+max_changed_lines = 250
+
+[[objective.success]]
+metric = "Cache invalidation integration suite passes"
+how = "measured"
+command = ["python", "-m", "pytest", "-q", "tests/test_cache_invalidation.py"]
+
+[[objective.preserve]]
+what = "Existing unit tests remain green without new skips or lint suppressions"
+command = ["python", "-m", "pytest", "-q"]
