@@ -51,6 +51,10 @@ python -m brief_guard diff --repo /path/to/repo --base main --no-brief \
 python -m unittest discover -s tests -v
 ```
 
+## Architecture & Companion Book
+
+`brief-guard` is one of five zero-dependency Python production kits accompanying ***[Engineering Long-Horizon AI Agents: Harnesses, State, Recovery, and Verification for Software Work](https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents)*** by Todd Aston.
+
 ## License
 
 MIT License — Copyright (c) 2026 Todd Aston. See `LICENSE`.
